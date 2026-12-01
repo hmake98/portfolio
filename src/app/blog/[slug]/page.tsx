@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import { formatPostDate, getPost, getPosts } from "@/content/posts";
-import { profile, SITE_URL } from "@/content/profile";
+import { ogImage, profile, SITE_URL } from "@/content/profile";
 
 // Only slugs listed in src/content/posts.ts exist; anything else is a 404.
 export const dynamicParams = false;
@@ -29,6 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.summary,
       publishedTime: post.date,
+      siteName: profile.name,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary",
+      title: post.title,
+      description: post.summary,
+      images: [profile.image],
+      creator: `@${profile.username}`,
     },
   };
 }

@@ -4,7 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SiteHeader from "@/components/SiteHeader";
-import { profile, seoDescription, seoTitle, SITE_URL } from "@/content/profile";
+import { ogImage, profile, seoDescription, seoTitle, SITE_URL } from "@/content/profile";
 import "./globals.css";
 
 // Runs before paint so a saved light theme doesn't flash dark first. Dark is the default.
@@ -74,22 +74,14 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title: seoTitle,
     description: seoDescription,
-    images: [
-      {
-        url: profile.image,
-        width: 800,
-        height: 800,
-        alt: `${profile.name}, ${profile.jobTitle}`,
-        type: "image/jpeg",
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: "summary",
     title: seoTitle,
     description: seoDescription,
     images: [profile.image],
-    creator: "@hmake98",
+    creator: `@${profile.username}`,
   },
   robots: {
     index: true,
@@ -113,7 +105,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`scroll-smooth ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={GeistMono.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 

@@ -36,7 +36,8 @@ export function GET() {
     "## Open source",
     "",
     ...ossProjects.map(
-      (p) => `- ${p.name}: ${p.href} — ${p.description}${p.note ? ` ${p.note}` : ""}`,
+      (p) =>
+        `- ${p.name}${p.href ? `: ${p.href}` : ""} — ${p.description}${p.note ? ` ${p.note}` : ""}`,
     ),
     "",
   ];

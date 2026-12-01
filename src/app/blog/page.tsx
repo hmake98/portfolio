@@ -2,12 +2,31 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import PostList from "@/components/PostList";
 import { getPosts } from "@/content/posts";
-import { SITE_URL } from "@/content/profile";
+import { ogImage, profile, SITE_URL } from "@/content/profile";
+
+const title = "Blog";
+const description = `Writing by ${profile.name} on backend systems, NestJS, and distributed architecture.`;
+const url = `${SITE_URL}/blog`;
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Writing by Harsh Makwana on backend systems, NestJS, and distributed architecture.",
-  alternates: { canonical: `${SITE_URL}/blog` },
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    type: "website",
+    url,
+    siteName: profile.name,
+    title,
+    description,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+    images: [profile.image],
+    creator: `@${profile.username}`,
+  },
 };
 
 export default function BlogIndex() {

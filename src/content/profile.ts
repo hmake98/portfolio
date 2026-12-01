@@ -45,3 +45,12 @@ export const seoTitle = "Harsh Makwana — Senior Backend Engineer (Node.js, Nes
 /** Meta / Open Graph / X description. ~155 characters. */
 export const seoDescription =
   "Harsh Makwana is a Senior Backend Engineer in Ahmedabad, India, with 6+ years building distributed systems and microservices in Node.js, NestJS and AWS.";
+
+/** Open Graph / X card image, shared by every page's social metadata. */
+export const ogImage = {
+  url: profile.image,
+  width: 800,
+  height: 800,
+  alt: `${profile.name}, ${profile.jobTitle}`,
+  type: "image/jpeg",
+};

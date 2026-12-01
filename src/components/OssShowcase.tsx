@@ -1,6 +1,6 @@
 import { ossProjects } from "@/content/projects";
 
-/** Bordered list of open-source repositories. */
+/** Bordered list of open-source repositories. Entries without a public repo render as plain text. */
 export default function OssShowcase() {
   return (
     <div className="border-border-primary overflow-hidden rounded-lg border">
@@ -9,15 +9,12 @@ export default function OssShowcase() {
         <span>{ossProjects.length}</span>
       </div>
       <ul className="divide-border-primary divide-y">
-        {ossProjects.map((project) => (
-          <li key={project.name}>
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block px-3.5 py-3"
-            >
-              <span className="text-text-primary group-hover:text-accent-primary block font-medium">
+        {ossProjects.map((project) => {
+          const content = (
+            <>
+              <span
+                className={`text-text-primary block font-medium ${project.href ? "group-hover:text-accent-primary" : ""}`}
+              >
                 {project.name}
               </span>
               <span className="text-text-secondary mt-0.5 block text-[13px] leading-[1.65]">
@@ -28,9 +25,25 @@ export default function OssShowcase() {
                   {project.note}
                 </span>
               )}
-            </a>
-          </li>
-        ))}
+            </>
+          );
+          return (
+            <li key={project.name}>
+              {project.href ? (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block px-3.5 py-3"
+                >
+                  {content}
+                </a>
+              ) : (
+                <div className="px-3.5 py-3">{content}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

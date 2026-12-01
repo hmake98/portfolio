@@ -1,13 +1,14 @@
 export interface OssProject {
   name: string;
   description: string;
-  href: string;
+  /** Repository URL. Omitted when the source isn't public right now. */
+  href?: string;
   /** Optional short status note shown under the description. */
   note?: string;
 }
 
-const NPM_UNPUBLISHED =
-  "No longer published on npm because of circumstances outside my control. The source is still on GitHub.";
+const UNAVAILABLE =
+  "Source and npm package are unavailable for now due to circumstances outside my control.";
 
 /** Open-source projects, shown on the home page and listed in llms.txt. */
 export const ossProjects: OssProject[] = [
@@ -21,8 +22,7 @@ export const ossProjects: OssProject[] = [
     name: "nestjs-grpc",
     description:
       "Production-ready gRPC framework for NestJS, with CLI type generation, connection pooling, and full streaming support.",
-    href: "https://github.com/hmake98/nestjs-grpc",
-    note: NPM_UNPUBLISHED,
+    note: UNAVAILABLE,
   },
   {
     name: "nest-mcp",
@@ -34,8 +34,7 @@ export const ossProjects: OssProject[] = [
     name: "nestjs-temporal-core",
     description:
       "Production-ready Temporal.io integration for NestJS, with automatic workflow discovery and enterprise monitoring.",
-    href: "https://github.com/harsh-simform/nestjs-temporal-core",
-    note: NPM_UNPUBLISHED,
+    note: `${UNAVAILABLE} It had around 100,000 weekly downloads on npm, and I plan to rebuild and republish it.`,
   },
   {
     name: "nestjs-starter",
