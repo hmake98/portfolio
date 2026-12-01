@@ -2,102 +2,180 @@
 import Image from "next/image";
 import Footer from "@/components/Footer";
 import OssShowcase from "@/components/OssShowcase";
+import PostList from "@/components/PostList";
+import SectionHeading from "@/components/SectionHeading";
+import SocialLinks from "@/components/SocialLinks";
+import { getPosts } from "@/content/posts";
+import { headline, profile, seoDescription, seoTitle, SITE_URL } from "@/content/profile";
 
-const links = [
-  { name: "GitHub", href: "https://github.com/hmake98" },
-  { name: "LinkedIn", href: "https://linkedin.com/in/hmake98" },
-  { name: "Email", href: "mailto:harsh.make1998@gmail.com" },
-  { name: "Resume", href: "/resume.pdf" },
-];
+// ProfilePage + Person structured data: tells Google and AI search who this page is about.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profilepage`,
+      url: SITE_URL,
+      name: seoTitle,
+      description: seoDescription,
+      inLanguage: "en",
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: profile.name,
+      givenName: profile.givenName,
+      familyName: profile.familyName,
+      alternateName: profile.username,
+      url: SITE_URL,
+      image: `${SITE_URL}${profile.image}`,
+      email: `mailto:${profile.email}`,
+      jobTitle: profile.jobTitle,
+      description: seoDescription,
+      worksFor: { "@type": "Organization", name: profile.company },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: profile.city,
+        addressCountry: profile.countryCode,
+      },
+      sameAs: [profile.github, profile.linkedin],
+      knowsAbout: [
+        "Node.js",
+        "NestJS",
+        "Prisma",
+        "PostgreSQL",
+        "MongoDB",
+        "RabbitMQ",
+        "gRPC",
+        "Temporal",
+        "AWS",
+        "Streaming Systems",
+        "Distributed Systems",
+        "Microservices",
+        "Event-Driven Architecture",
+        "System Design",
+        "Workflow Orchestration",
+        "PgBouncer",
+        "Datadog",
+        "Database Performance Optimization",
+      ],
+    },
+  ],
+};
 
 export default function Home() {
+  const recentPosts = getPosts().slice(0, 3);
+
   return (
-    <div className="bg-bg-primary min-h-screen">
-      <main className="mx-auto w-full max-w-[620px] px-6 pt-20 pb-20 md:pt-28 md:pb-24">
-        <header className="mb-16 md:mb-20">
-          <div className="mb-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
-            <Image
-              src="/avatar.jpg"
-              alt="Harsh Makwana"
-              width={88}
-              height={88}
-              className="border-border-primary h-[88px] w-[88px] shrink-0 rounded-full border object-cover"
-              priority
-            />
-            <h1 className="text-text-primary text-[2rem] leading-none font-semibold tracking-[-0.035em] md:text-[2.35rem]">
-              Harsh Makwana
-            </h1>
-          </div>
-          <div className="text-text-secondary space-y-4 text-[15px] leading-[1.72] md:text-base">
-            <p>
-              I design and build distributed backend systems — microservices, event-driven
-              pipelines, and infrastructure that holds up under real production load.
-            </p>
-            <p>
-              I can build with any stack a problem calls for, but my deepest hands-on experience is
-              Node.js, NestJS, Prisma, PostgreSQL, MongoDB, RabbitMQ, gRPC, Temporal, AWS, and
-              streaming systems.
-            </p>
-            <p>
-              6+ years in. Currently Senior Backend Engineer at Simform Solutions, based in
-              Ahmedabad, India.
-            </p>
-            <p>
-              Past work includes an end-to-end, sub-second-latency GPU streaming platform: on-demand
-              GPU orchestration that spins up cost-efficient instances only for the duration of a
-              session and streams live video straight to viewers.
-            </p>
-            <p>
-              I&apos;m building{" "}
-              <a
-                href="https://github.com/hmake98/snapflow-desktop"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-primary decoration-border-secondary hover:decoration-text-secondary underline underline-offset-4 transition-colors"
-              >
-                snapflow-desktop
-              </a>
-              , a screenshot, annotation, and issue-tracking desktop app, using a Claude AI workflow
-              end to end.
-            </p>
-            <p>
-              Outside of work, I grow vegetables and flowering plants in a small terrace garden — a
-              good way to disconnect after days spent designing systems that move fast. I also
-              travel often; new environments have a way of resetting how I think about problems, and
-              some of my clearest ideas about system design have come from being somewhere
-              completely different from a screen.
-            </p>
-          </div>
-          <nav aria-label="Elsewhere" className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
-            {links.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                target={
-                  link.href.startsWith("http") || link.href.endsWith(".pdf") ? "_blank" : undefined
-                }
-                rel={
-                  link.href.startsWith("http") || link.href.endsWith(".pdf")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                className="text-text-secondary decoration-border-secondary hover:text-text-primary hover:decoration-text-secondary text-sm underline underline-offset-4 transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-        </header>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
-        <section aria-labelledby="open-source">
-          <h2 id="open-source" className="text-text-primary mb-5 text-[15px] font-medium">
-            Open source
-          </h2>
-          <OssShowcase />
-        </section>
+      <header className="border-border-primary border-b pt-[22px] pb-[22px] sm:pt-9 sm:pb-7">
+        <h1 className="text-text-primary text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[40px]">
+          I’m Harsh Makwana
+        </h1>
+        <p className="text-text-secondary mt-3.5 max-w-[66ch]">
+          Senior Backend Engineer based in Ahmedabad, India. {headline}
+        </p>
+      </header>
 
-        <Footer />
-      </main>
-    </div>
+      <div className="grid gap-7 pt-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
+        <aside className="text-center lg:sticky lg:top-7 lg:self-start">
+          <Image
+            src={profile.image}
+            alt="Harsh Makwana, Senior Backend Engineer"
+            width={260}
+            height={300}
+            sizes="(min-width: 1024px) 260px, (min-width: 640px) 180px, 150px"
+            className="border-border-primary mx-auto h-[175px] w-[150px] rounded-md border object-cover object-[50%_25%] contrast-[1.05] grayscale sm:h-[210px] sm:w-[180px] lg:h-[300px] lg:w-[260px]"
+            priority
+          />
+          <p className="text-text-primary mt-3.5 text-base font-semibold">{profile.name}</p>
+          <p className="text-text-secondary text-[13px] leading-[1.6]">{profile.jobTitle}</p>
+          <p className="text-text-secondary mb-3.5 text-[13px] leading-[1.6]">{profile.company}</p>
+          <SocialLinks />
+        </aside>
+
+        <main className="min-w-0 space-y-10">
+          <section aria-labelledby="intro">
+            <SectionHeading id="intro">A brief intro</SectionHeading>
+            <div className="text-text-secondary grid gap-3.5">
+              <p>
+                I’m a Senior Backend Engineer at Simform Solutions, with more than six years of
+                experience building backend systems.
+              </p>
+              <p>
+                I’m happy to work in whatever stack a problem needs. Most of my hands-on experience
+                is with Node.js, NestJS, Prisma, PostgreSQL, MongoDB, RabbitMQ, gRPC, Temporal, AWS,
+                and streaming systems.
+              </p>
+              <p>
+                One example from past work is an end-to-end GPU streaming platform with sub-second
+                latency. It starts cost-efficient GPU instances on demand, keeps them running only
+                for the length of a session, and streams live video straight to viewers.
+              </p>
+              <p>
+                I’ve also worked on an enterprise workflow management platform, where I built the
+                microservices from scratch along with the platform around them, using Temporal and
+                gRPC. I contributed several long-running features, including long-running Temporal
+                workflows, as well as performance work.
+              </p>
+              <p>
+                On the performance side, I introduced PgBouncer and indexing on JSON schema fields,
+                and used Datadog Database Monitoring together with a custom root-cause analyser I
+                built to trace problems from stack traces. Database connections dropped from 600 to
+                150, and performance improved by 50%.
+              </p>
+              <p>
+                Right now I’m building{" "}
+                <a
+                  href="https://github.com/hmake98/snapflow-desktop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-primary decoration-accent-primary underline underline-offset-4"
+                >
+                  snapflow-desktop
+                </a>
+                , a desktop app for taking screenshots, annotating them, and tracking issues. I’m
+                building it end to end with a Claude AI workflow.
+              </p>
+              <p>I also maintain several open-source NestJS libraries, listed below.</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="outside-of-work">
+            <SectionHeading id="outside-of-work">Outside of work</SectionHeading>
+            <div className="text-text-secondary grid gap-3.5">
+              <p>
+                I grow vegetables and flowering plants in a small terrace garden 🌱. It’s a good way
+                to switch off after days of designing systems that move fast.
+              </p>
+              <p>
+                I also travel often. A new place resets how I think about problems, and some of my
+                clearest ideas about system design came to me far away from a screen.
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="open-source">
+            <SectionHeading id="open-source">Open source</SectionHeading>
+            <OssShowcase />
+          </section>
+
+          {recentPosts.length > 0 && (
+            <section aria-labelledby="recent-writing">
+              <SectionHeading id="recent-writing">Recent writing</SectionHeading>
+              <PostList posts={recentPosts} />
+            </section>
+          )}
+        </main>
+      </div>
+
+      <Footer />
+    </>
   );
 }
