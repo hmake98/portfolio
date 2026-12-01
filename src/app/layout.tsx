@@ -1,29 +1,46 @@
 // src/app/layout.tsx
 import { Metadata, Viewport } from "next";
-import { GeistSans, GeistMono } from "geist/font";
-import { Space_Grotesk } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import SiteHeader from "@/components/SiteHeader";
+import { profile, seoDescription, seoTitle, SITE_URL } from "@/content/profile";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["400", "500", "600", "700"],
-});
+// Runs before paint so a saved light theme doesn't flash dark first. Dark is the default.
+const themeInitScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
-// Define metadata for better SEO
+// Site-wide structured data. The home page adds ProfilePage + Person (with this @id).
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: profile.name,
+  description: seoDescription,
+  inLanguage: "en",
+  author: { "@id": `${SITE_URL}/#person` },
+};
+
 export const metadata: Metadata = {
   title: {
-    template: "%s | Harsh Makwana",
-    default: "Harsh Makwana — Senior Backend Engineer",
+    template: `%s | ${profile.name}`,
+    default: seoTitle,
   },
-  description:
-    "Senior Backend Engineer, 6+ years building distributed systems and microservices with Node.js, NestJS, Prisma, PostgreSQL, MongoDB, RabbitMQ, gRPC, Temporal, and AWS. Maintainer of open-source NestJS tooling.",
+  description: seoDescription,
+  applicationName: profile.name,
   keywords: [
+    "Harsh Makwana",
+    "senior backend engineer",
     "backend engineer",
+    "backend engineer India",
+    "backend engineer Ahmedabad",
+    "Node.js developer",
+    "NestJS developer",
     "distributed systems",
     "microservices",
+    "event-driven architecture",
+    "system design",
     "node.js",
     "nestjs",
     "prisma",
@@ -34,41 +51,44 @@ export const metadata: Metadata = {
     "temporal",
     "aws",
     "streaming systems",
-    "system design",
-    "event-driven architecture",
+    "temporal workflows",
+    "pgbouncer",
+    "database performance",
     "open source",
     "typescript",
   ],
-  authors: [{ name: "Harsh Makwana", url: "https://hmake.dev" }],
-  creator: "Harsh Makwana",
-  metadataBase: new URL("https://hmake.dev"),
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
+  metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: "https://hmake.dev",
+    canonical: SITE_URL,
+    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
   },
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: profile.givenName,
+    lastName: profile.familyName,
+    username: profile.username,
     locale: "en_US",
-    url: "https://hmake.dev",
-    siteName: "Harsh Makwana",
-    title: "Harsh Makwana — Senior Backend Engineer",
-    description:
-      "Senior Backend Engineer, 6+ years building distributed systems and microservices with Node.js, NestJS, Prisma, PostgreSQL, MongoDB, RabbitMQ, gRPC, Temporal, and AWS.",
+    url: SITE_URL,
+    siteName: profile.name,
+    title: seoTitle,
+    description: seoDescription,
     images: [
       {
-        url: "/avatar.jpg",
+        url: profile.image,
         width: 800,
         height: 800,
-        alt: "Harsh Makwana",
+        alt: `${profile.name}, ${profile.jobTitle}`,
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Harsh Makwana — Senior Backend Engineer",
-    description:
-      "Senior Backend Engineer, 6+ years building distributed systems and microservices with Node.js, NestJS, Prisma, PostgreSQL, MongoDB, RabbitMQ, gRPC, Temporal, and AWS.",
-    images: ["/avatar.jpg"],
+    card: "summary",
+    title: seoTitle,
+    description: seoDescription,
+    images: [profile.image],
     creator: "@hmake98",
   },
   robots: {
@@ -84,9 +104,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Define viewport for responsive design
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#0c0e0d",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -94,14 +113,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`scroll-smooth ${spaceGrotesk.variable} ${GeistSans.variable} ${GeistMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`scroll-smooth ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Preload critical resources */}
-        <link rel="preload" href="/resume.pdf" as="document" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+
+        {/* Identity links: tie this site to the same person's GitHub and LinkedIn profiles */}
+        <link rel="me" href={profile.github} />
+        <link rel="me" href={profile.linkedin} />
+
+        {/* Plain-text profile for AI assistants (generated by src/app/llms.txt/route.ts) */}
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 
         {/* DNS prefetch for external domains */}
         <link rel="dns-prefetch" href="//github.com" />
@@ -113,54 +134,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://linkedin.com" />
         <link rel="preconnect" href="https://vercel.com" />
 
-        {/* JSON-LD Schema for Person/Professional */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Harsh Makwana",
-              url: "https://hmake.dev",
-              image: "https://hmake.dev/avatar.jpg",
-              description:
-                "Senior Backend Engineer, 6+ years building distributed systems and microservices with Node.js, NestJS, Prisma, PostgreSQL, MongoDB, RabbitMQ, gRPC, Temporal, and AWS.",
-              jobTitle: "Senior Backend Engineer",
-              sameAs: ["https://github.com/hmake98", "https://linkedin.com/in/hmake98"],
-              knowsAbout: [
-                "Node.js",
-                "NestJS",
-                "Prisma",
-                "PostgreSQL",
-                "MongoDB",
-                "RabbitMQ",
-                "gRPC",
-                "Temporal",
-                "AWS",
-                "Streaming Systems",
-                "Distributed Systems",
-                "Microservices",
-                "Event-Driven Architecture",
-                "System Design",
-              ],
-              worksFor: {
-                "@type": "Organization",
-                name: "Simform Solutions",
-              },
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Ahmedabad",
-                addressCountry: "IN",
-              },
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body
-        className="bg-bg-primary text-text-primary flex min-h-screen flex-col font-sans antialiased"
+        className="bg-bg-primary text-text-primary min-h-screen font-mono antialiased"
         suppressHydrationWarning
       >
-        {children}
+        <div className="mx-auto w-full max-w-[1040px] px-[18px] sm:px-8">
+          <SiteHeader />
+          {children}
+        </div>
         <Analytics />
         <SpeedInsights />
       </body>

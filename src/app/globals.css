@@ -1,62 +1,75 @@
 @import "tailwindcss";
 
+/* `light:` utilities apply when <html data-theme="light"> (set by ThemeToggle). Dark is the default. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 :root {
-  --bg-primary: #0a0a0a;
-  --bg-tertiary: #1a1a1a;
+  --bg-primary: #0c0e0d;
+  --bg-tertiary: #111412;
 
-  --text-primary: #f0f0f0;
-  --text-secondary: #888888;
-  --text-muted: #444444;
+  --text-primary: #e4e8e5;
+  --text-secondary: #a3aca6;
+  --text-muted: #5f6862;
 
-  --accent-primary: #58a6ff;
+  --accent-primary: #7ee2a8;
 
-  --border-primary: #1e1e1e;
-  --border-secondary: #2a2a2a;
+  --border-primary: #1f2421;
 
-  --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
-  --font-mono: var(--font-geist-mono, "SF Mono", Consolas, monospace);
-  --font-heading: var(--font-space-grotesk, ui-sans-serif, system-ui, sans-serif);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f6f7f5;
+  --bg-tertiary: #ffffff;
+
+  --text-primary: #16201a;
+  --text-secondary: #3f4a43;
+  --text-muted: #7a857e;
+
+  --accent-primary: #0f7a4a;
+
+  --border-primary: #dde2de;
+
+  color-scheme: light;
+}
+
+/* Map the runtime tokens into Tailwind utilities (bg-bg-primary, text-text-secondary, …). */
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-tertiary: var(--bg-tertiary);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-accent-primary: var(--accent-primary);
+
+  --color-border-primary: var(--border-primary);
+
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Consolas, monospace;
 }
 
 * {
-  @apply antialiased;
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: 1.6;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
   background: var(--accent-primary);
-  color: white;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border-secondary);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--border-primary);
+  color: var(--bg-primary);
 }
 
 :focus-visible {
@@ -64,17 +77,54 @@ body {
   outline-offset: 2px;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-semibold tracking-tight;
-  color: var(--text-primary);
-  font-family: var(--font-heading);
+/* Blog post body: plain element styles so posts can be written as simple JSX. */
+.post-body {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.85;
 }
 
-p {
-  color: var(--text-secondary);
+.post-body > * + * {
+  margin-top: 1rem;
+}
+
+.post-body h2 {
+  margin-top: 2.25rem;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.post-body a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-underline-offset: 4px;
+}
+
+.post-body code {
+  color: var(--text-primary);
+}
+
+.post-body pre {
+  overflow-x: auto;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  padding: 1rem 1.125rem;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.25rem;
+}
+
+.post-body ul {
+  list-style: disc;
+}
+
+.post-body ol {
+  list-style: decimal;
 }
