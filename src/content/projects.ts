@@ -25,12 +25,6 @@ export const ossProjects: OssProject[] = [
     note: UNAVAILABLE,
   },
   {
-    name: "nest-mcp",
-    description:
-      "NestJS library for integrating Model Context Protocol (MCP) servers that expose prompts, resources, and tools.",
-    href: "https://github.com/hmake98/nest-mcp",
-  },
-  {
     name: "nestjs-temporal-core",
     description:
       "Production-ready Temporal.io integration for NestJS, with automatic workflow discovery and enterprise monitoring.",
