@@ -9,7 +9,7 @@ export const profile = {
   familyName: "Makwana",
   username: "hmake98",
   jobTitle: "Senior Backend Engineer",
-  company: "Simform Solutions",
+  company: "Simform",
   city: "Ahmedabad",
   country: "India",
   countryCode: "IN",

@@ -105,8 +105,8 @@ export default function Home() {
             <SectionHeading id="intro">A brief intro</SectionHeading>
             <div className="text-text-secondary grid gap-3.5">
               <p>
-                I’m a Senior Backend Engineer at Simform Solutions, with more than six years of
-                experience building backend systems.
+                I’m a Senior Backend Engineer at Simform, with more than six years of experience
+                building backend systems.
               </p>
               <p>
                 I’m happy to work in whatever stack a problem needs. Most of my hands-on experience
